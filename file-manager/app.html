@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>文件管理仓库 - 应用</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="fm-app">
+    <aside class="fm-sidebar" aria-label="导航">
+      <div class="brand">💫 FileNest</div>
+      <nav>
+        <button class="nav-item" id="nav-root" data-parent="root">根目录</button>
+        <button class="nav-item" id="nav-recent" data-parent="recent">最近</button>
+        <button class="nav-item" id="nav-trash" data-parent="trash">垃圾箱</button>
+      </nav>
+      <div class="tip" aria-label="小提示">提示：本地演示，所有数据存储在浏览器本地。</div>
+    </aside>
+    <main class="fm-content" role="main">
+      <div class="fm-toolbar">
+        <div class="path" id="currentPath">/</div>
+        <div class="actions">
+          <button id="btnNewFolder" class="btn">新建文件夹</button>
+          <button id="btnUpload" class="btn">上传</button>
+          <input id="fileInput" type="file" multiple style="display:none" />
+        </div>
+      </div>
+      <div id="fmGrid" class="fm-grid"></div>
+    </main>
+  </div>
+
+  <div id="previewModal" class="modal" hidden>
+    <div class="modal-content">
+      <span class="close" id="modalClose">×</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

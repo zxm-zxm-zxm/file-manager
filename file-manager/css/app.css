@@ -1,0 +1,38 @@
+/* File management UI - cute healing style */
+:root{
+  --bg: #f9fbfe;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #6c5ce7;
+  --accent: #f472b6;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background: linear-gradient(135deg, #f7fbff 0%, #fff 60%), radial-gradient(circle at 20% -10%, rgba(108,92,231,.15), transparent 40%), radial-gradient(circle at 90% 90%, rgba(244,114,182,.15), transparent 40%);font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI"; color:var(--text)}
+.fm-app{display:flex;min-height:100vh}
+.fm-sidebar{width:260px;background:#fff; border-right:1px solid #eee; padding:20px 16px; position:sticky; top:0;height:100vh; overflow:auto; display:flex; flex-direction:column; gap:14px}
+.fm-sidebar .brand{font-size:22px;text-align:center;margin-bottom:8px}
+.fm-sidebar .nav-item{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #eee;background:#f8f9fe;cursor:pointer;text-align:left}
+.fm-sidebar .nav-item:hover{background:#eef2ff}
+.fm-content{flex:1; padding:20px; display:flex; flex-direction:column}
+.fm-toolbar{display:flex; justify-content:space-between; align-items:center; padding:6px 8px 12px; border-bottom:1px solid #eee;}
+.fm-toolbar .path{font-size:14px; color:var(--muted)}
+.fm-toolbar .btn{padding:10px 14px; border-radius:8px; border:1px solid #e5e7eb; background:#fff; cursor:pointer; margin-left:8px}
+.fm-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap:14px; padding-top:14px}
+.card{ border:1px solid #eee; background:#fff; border-radius:12px; padding:10px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-height:110px; cursor:pointer }
+.card:hover{box-shadow:0 6px 14px rgba(0,0,0,.06)}
+.card .icon{ font-size:28px }
+.card .name{ font-weight:600; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width:100% }
+.card .meta{ font-size:11px; color:var(--muted) }
+.modal{ position:fixed; inset:0; background:rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; padding:20px }
+.modal-content{ background:#fff; border-radius:12px; padding:14px; max-width:90vw; max-height:80vh; overflow:auto; position:relative; }
+.modal .close{ position:absolute; top:6px; right:10px; font-size:20px; cursor:pointer; color:#555 }
+
+@media (max-width: 900px){
+  .fm-sidebar{ width:210px }
+}
+@media (max-width: 600px){
+  .fm-app{flex-direction:column}
+  .fm-sidebar{width:100%; height:auto; position:relative; order:2}
+}
